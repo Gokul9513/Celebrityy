@@ -31,18 +31,26 @@
             position: relative;
         }
 
-        /* --- IMMUNE BACKGROUND LAYER FOR PAGE 4 --- */
+       /* --- IMMUNE BACKGROUND LAYER FOR PAGE 4 --- */
         .page4-bg-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            /* 1. Try loading your local file. 2. If it fails, it falls back to a beautiful online birthday image automatically! */
-            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+            /* Kept your smooth dark layer overlay + your images */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
                         url('bg-page4.jpg'),
                         url('https://images.unsplash.com/photo-1513151233558-d860c5398176') no-repeat center center fixed;
-            background-size: cover;
+            
+            /* --- CHANGED FROM 'cover' TO 'contain' TO FIX THE ZOOM --- */
+            background-size: contain; 
+            background-position: center center;
+            background-repeat: no-repeat;
+            
+            /* Gives a clean, dark backdrop color so the borders look intentional if the image is thin */
+            background-color: #1a202c; 
+            
             z-index: 2;
             opacity: 0;
             pointer-events: none;
